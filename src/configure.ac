@@ -58,6 +58,8 @@ AC_CORBA_ORB
 AC_LANG_PUSH([C++])
 
 AX_BOOST_BASE([1.35])
+AX_BOOST_SYSTEM
+AC_DEFINE(BOOST_FILESYSTEM_VERSION, 2)
 AX_BOOST_FILESYSTEM
 AX_BOOST_THREAD
 AX_BOOST_REGEX
@@ -177,6 +179,10 @@ AM_CONDITIONAL(INSTALL_PYTHON_BACKPORTS, test "$PYTHON_VERSION" = "2.3")
 AC_CHECK_PYMODULE(logging ,[], [AC_MSG_ERROR([the python logging module is required])])
 AC_CHECK_PYMODULE(subprocess, [], [AC_MSG_ERROR([the python subprocess module is required])])
 AC_CHECK_PYMODULE(omniORB, [], [AC_MSG_ERROR([the python omniORB module is required])])
+if test -d /usr/lib/omniidl; then # for debian-based systems
+  export PYTHONPATH=${PYTHONPATH}:/usr/lib/omniidl
+fi
+AC_CHECK_PYMODULE(omniidl, [], [AC_MSG_ERROR([the python omniidl module is required])])
 
 AC_LANG_POP
 AC_HEADER_SYS_WAIT
@@ -211,6 +217,7 @@ if test "$HAVE_JAVASUPPORT" = yes; then
   # Install omnijni's Python files per the install scheme (it does not use a setup.py).
   if test "$PYTHON_INSTALL_SCHEME" = "home"; then
     pythondir='${prefix}/lib/python'
+    pkgpythondir='${prefix}/lib/python/ossie'
   fi
 
   # Set flags and variables for building with omnijni
