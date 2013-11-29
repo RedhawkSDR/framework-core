@@ -18,17 +18,10 @@
 # along with this program.  If not, see http://www.gnu.org/licenses/.
 #
 
-INCLUDES = -I../../../../../../base/include -I../../../../../../base/parser
+AM_CPPFLAGS = -I../../../../../../base/include -I../../../../../../base/parser
 
 noinst_PROGRAMS = TestCppPropsRange
  
-#ossieName = TestCppPropsRange
-#bindir = $(prefix)/dom/components/TestCppPropsRange/cpp/
-#bin_PROGRAMS = TestCppPropsRange
-
-#xmldir = $(prefix)/dom/components/TestCppPropsRange/
-#dist_xml_DATA = ../TestCppPropsRange.prf.xml ../TestCppPropsRange.scd.xml ../TestCppPropsRange.spd.xml
-
 distclean-local:
 	rm -f config.*
 	rm -rf autom4te.cache
@@ -47,5 +40,5 @@ distclean-local:
 # you wish to manually control these options.
 TestCppPropsRange_SOURCES = main.cpp port_impl.cpp TestCppPropsRange_base.cpp TestCppPropsRange.cpp port_impl.h struct_props.h TestCppPropsRange_base.h TestCppPropsRange.h
 TestCppPropsRange_CXXFLAGS = -Wall $(OMNIORB_CFLAGS) $(OMNITHREAD_CFLAGS) $(OMNIDYNAMIC_CFLAGS) $(BOOST_CPPFLAGS)
-TestCppPropsRange_LDADD = $(BOOST_LDFLAGS) $(BOOST_THREAD_LIB) $(OMNIDYNAMIC_LIBS) $(BOOST_DATE_TIME_LIB) ../../../../../../base/framework/libossiecf.la ../../../../../../base/parser/libossieparser.la ../../../../../../base/framework/idl/libossieidl.la
+TestCppPropsRange_LDADD = $(BOOST_LDFLAGS) $(BOOST_THREAD_LIB) $(BOOST_SYSTEM_LIB) $(OMNIDYNAMIC_LIBS) $(BOOST_DATE_TIME_LIB) ../../../../../../base/framework/libossiecf.la ../../../../../../base/parser/libossieparser.la ../../../../../../base/framework/idl/libossieidl.la
 TestCppPropsRange_LDFLAGS = -Wall
