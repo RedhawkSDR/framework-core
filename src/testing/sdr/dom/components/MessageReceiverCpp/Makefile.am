@@ -20,10 +20,10 @@
 
 AM_LDFLAGS =  -no-install
 CFDIR = ../../../../../base
-INCLUDES = -I$(CFDIR)/include
+AM_CPPFLAGS = -I$(CFDIR)/include
 
 noinst_PROGRAMS = MessageReceiverCpp
 
 MessageReceiverCpp_SOURCES = MessageReceiverCpp.cpp main.cpp
 MessageReceiverCpp_CXXFLAGS = $(BOOST_CPPFLAGS)
-MessageReceiverCpp_LDADD = $(BOOST_LDFLAGS) $(BOOST_THREAD_LIB) $(OMNIDYNAMIC_LIBS) $(CFDIR)/framework/libossiecf.la $(CFDIR)/framework/idl/libossieidl.la
+MessageReceiverCpp_LDADD = $(BOOST_LDFLAGS) $(BOOST_SYSTEM_LIB) $(BOOST_THREAD_LIB) $(OMNIDYNAMIC_LIBS) $(CFDIR)/framework/libossiecf.la $(CFDIR)/framework/idl/libossieidl.la
